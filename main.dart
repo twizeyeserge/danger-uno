@@ -38,11 +38,11 @@ class _BotHomePageState extends State<BotHomePage> {
   String _mode = 'DEMO';
 
   double _riskPct = 0.5;
-  double _slPips = 8.0;
-  double _tpPips = 12.0;
-  double _maxDailyLossPct = 2.0;
-  int _maxTrades = 12;
-  String _session = '07:00 - 20:00 UTC';
+  final double _slPips = 8.0;
+  final double _tpPips = 12.0;
+  final double _maxDailyLossPct = 2.0;
+  final int _maxTrades = 12;
+  final String _session = '07:00 - 20:00 UTC';
 
   Future<void> _confirmLive() async {
     final ok = await showDialog<bool>(
@@ -53,8 +53,14 @@ class _BotHomePageState extends State<BotHomePage> {
           'Tangirira kuri DEMO mbere. Emeza gusa niba waragenzuye risk, spread, na VPS ya MT5.',
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Reka')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Emeza LIVE')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Reka'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Emeza LIVE'),
+          ),
         ],
       ),
     );
@@ -78,8 +84,9 @@ class _BotHomePageState extends State<BotHomePage> {
             child: ChoiceChip(
               label: Text(_mode),
               selected: _mode == 'LIVE',
-              onSelected: (_) =>
-                  _mode == 'DEMO' ? _confirmLive() : setState(() => _mode = 'DEMO'),
+              onSelected: (_) => _mode == 'DEMO'
+                  ? _confirmLive()
+                  : setState(() => _mode = 'DEMO'),
             ),
           ),
         ],
@@ -114,7 +121,9 @@ class _BotHomePageState extends State<BotHomePage> {
             color: const Color(0xFF131A26),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Text('Status: $status  •  EURUSD M1  •  Risk ${_riskPct.toStringAsFixed(1)}%'),
+          child: Text(
+            'Status: $status  •  EURUSD M1  •  Risk ${_riskPct.toStringAsFixed(1)}%',
+          ),
         ),
         const SizedBox(height: 12),
         GridView.count(
@@ -125,10 +134,10 @@ class _BotHomePageState extends State<BotHomePage> {
           crossAxisSpacing: 10,
           childAspectRatio: 1.8,
           children: const [
-            _Card('Balance', '\$10,000.00'),
-            _Card('Equity', '\$10,000.00'),
-            _Card('Free Margin', '\$10,000.00'),
-            _Card('Daily P&L', '\$0.00'),
+            _Card('Balance', r'$10,000.00'),
+            _Card('Equity', r'$10,000.00'),
+            _Card('Free Margin', r'$10,000.00'),
+            _Card('Daily P&L', r'$0.00'),
           ],
         ),
         const SizedBox(height: 16),
